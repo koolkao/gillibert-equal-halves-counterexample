@@ -1,3 +1,9 @@
-[saCkZ@gj?E?Q?CH@AXGfPHXDGhKQgiX?MJ?Cj`GQ{EMAOcYH?pEMEEEWTGaUI`C n=28 bothconnected=19817724 degseq_candidates=363834 isomorphic_splits=0 []
-[}aKKQacQAGP?rAI?a`GPE@SObh?faTOpDSWSWojCdI@eO{EpH?HqO_ecdAHoq_S n=28 bothconnected=19818396 degseq_candidates=1235502 isomorphic_splits=0 []
-[taDSnCqLwC_E?GDACWG}AJlaCaaEIEO{bRQCxJHPlHAewQXQX?UaW_hq`GiZCaS n=28 bothconnected=19991646 degseq_candidates=315814 isomorphic_splits=0 []
+# Method B (code/eh_indep.py): census index, graph6, counts. v1.1: all eight witnesses.
+1935 [saCkZ@gj?E?Q?CH@AXGfPHXDGhKQgiX?MJ?Cj`GQ{EMAOcYH?pEMEEEWTGaUI`C n=28 bothconnected=19817724 degseq_candidates=363834 isomorphic_splits=0 []
+2659 [}aKKQacQAGP?rAI?a`GPE@SObh?faTOpDSWSWojCdI@eO{EpH?HqO_ecdAHoq_S n=28 bothconnected=19818396 degseq_candidates=1235502 isomorphic_splits=0 []
+4091 [taDSnCqLwC_E?GDACWG}AJlaCaaEIEO{bRQCxJHPlHAewQXQX?UaW_hq`GiZCaS n=28 bothconnected=19991646 degseq_candidates=315814 isomorphic_splits=0 []
+4355 [{aCk]WolBi?I?ACa@g{DFPPc_Z_ebOXTRFIIpkQHf?cdkDPcHQHQP``Mp_Od[gB n=28 bothconnected=19991590 degseq_candidates=610374 isomorphic_splits=0 []
+21479 [tv~vjjx~j\[nRuj]aNSdfTYYyO~FxLuxFVlVNhXuyrDLvtSZ^sZD|nmR^ZoNX~{ n=28 bothconnected=20058300 degseq_candidates=315814 isomorphic_splits=0 []
+21933 [|r\v~}vLu|f{u~_Sm]FYdBuIVjiyzTvXe]{Fj^W}f|Fc|XUpttK^M^hNUvrN@~N n=28 bothconnected=20058300 degseq_candidates=610374 isomorphic_splits=0 []
+23293 [un~vvUj]|vm{}y|uduWz}?~vW^^HPt|tX|{XX~jKv}nwF{D|hnB}TveJ|lyT]vn n=28 bothconnected=20058300 degseq_candidates=363834 isomorphic_splits=0 []
+24010 [~z^nqnf~m^W|d}Y\Mulrb~MlzC|mI]X|k]vVJ\zDnxiN^VHzvYEvytej\|xtM}} n=28 bothconnected=20058300 degseq_candidates=1235502 isomorphic_splits=0 []

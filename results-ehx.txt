@@ -1,0 +1,9 @@
+# Method A (code/ehx.c, stderr summary): census index, graph6, counts. v1.1: all eight witnesses.
+1935 [saCkZ@gj?E?Q?CH@AXGfPHXDGhKQgiX?MJ?Cj`GQ{EMAOcYH?pEMEEEWTGaUI`C subsets=20058300 bothconnected=19817724 candidates=0
+2659 [}aKKQacQAGP?rAI?a`GPE@SObh?faTOpDSWSWojCdI@eO{EpH?HqO_ecdAHoq_S subsets=20058300 bothconnected=19818396 candidates=0
+4091 [taDSnCqLwC_E?GDACWG}AJlaCaaEIEO{bRQCxJHPlHAewQXQX?UaW_hq`GiZCaS subsets=20058300 bothconnected=19991646 candidates=0
+4355 [{aCk]WolBi?I?ACa@g{DFPPc_Z_ebOXTRFIIpkQHf?cdkDPcHQHQP``Mp_Od[gB subsets=20058300 bothconnected=19991590 candidates=0
+21479 [tv~vjjx~j\[nRuj]aNSdfTYYyO~FxLuxFVlVNhXuyrDLvtSZ^sZD|nmR^ZoNX~{ subsets=20058300 bothconnected=20058300 candidates=0
+21933 [|r\v~}vLu|f{u~_Sm]FYdBuIVjiyzTvXe]{Fj^W}f|Fc|XUpttK^M^hNUvrN@~N subsets=20058300 bothconnected=20058300 candidates=0
+23293 [un~vvUj]|vm{}y|uduWz}?~vW^^HPt|tX|{XX~jKv}nwF{D|hnB}TveJ|lyT]vn subsets=20058300 bothconnected=20058300 candidates=0
+24010 [~z^nqnf~m^W|d}Y\Mulrb~MlzC|mI]X|k]vVJ\zDnxiN^VHzvYEvytej\|xtM}} subsets=20058300 bothconnected=20058300 candidates=0

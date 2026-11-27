@@ -1,0 +1,9 @@
+census_index	file	line	degree	edges	aut_order	complement_of	graph6
+1935	alltrans28_k=09.gz	462	9	126	56	23293	[saCkZ@gj?E?Q?CH@AXGfPHXDGhKQgiX?MJ?Cj`GQ{EMAOcYH?pEMEEEWTGaUI`C
+2659	alltrans28_k=09.gz	1186	9	126	504	24010	[}aKKQacQAGP?rAI?a`GPE@SObh?faTOpDSWSWojCdI@eO{EpH?HqO_ecdAHoq_S
+4091	alltrans28_k=10.gz	1416	10	140	56	21479	[taDSnCqLwC_E?GDACWG}AJlaCaaEIEO{bRQCxJHPlHAewQXQX?UaW_hq`GiZCaS
+4355	alltrans28_k=10.gz	1680	10	140	56	21933	[{aCk]WolBi?I?ACa@g{DFPPc_Z_ebOXTRFIIpkQHf?cdkDPcHQHQP``Mp_Od[gB
+21479	alltrans28_k=17.gz	107	17	238	56	4091	[tv~vjjx~j\[nRuj]aNSdfTYYyO~FxLuxFVlVNhXuyrDLvtSZ^sZD|nmR^ZoNX~{
+21933	alltrans28_k=17.gz	561	17	238	56	4355	[|r\v~}vLu|f{u~_Sm]FYdBuIVjiyzTvXe]{Fj^W}f|Fc|XUpttK^M^hNUvrN@~N
+23293	alltrans28_k=18.gz	118	18	252	56	1935	[un~vvUj]|vm{}y|uduWz}?~vW^^HPt|tX|{XX~jKv}nwF{D|hnB}TveJ|lyT]vn
+24010	alltrans28_k=18.gz	835	18	252	504	2659	[~z^nqnf~m^W|d}Y\Mulrb~MlzC|mI]X|k]vVJ\zDnxiN^VHzvYEvytej\|xtM}}

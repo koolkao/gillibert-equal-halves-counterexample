@@ -1,0 +1,17 @@
+name = "gillibert_equal_halves"
+defaultTargets = ["GillibertDisproof"]
+
+# Mathlib at the commit used by the Left to Solve CI (Lean v4.33.1).
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+# The Left to Solve statement of the conjecture (PR #337), byte-identical; its `main` is the
+# unproved conjecture, stubbed with `sorry` as in every Left to Solve statement file.
+[[lean_lib]]
+name = "OMAStatements"
+
+# The certificate: `OMA.disproof : ¬ (type_of% @OMA.S_gillibert_equal_halves.main)`.
+[[lean_lib]]
+name = "GillibertDisproof"

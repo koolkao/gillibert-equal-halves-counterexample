@@ -6,11 +6,17 @@ authors:
     given-names: Ming-Chih
     affiliation: Stanford University
 type: dataset
+version: 1.1.0
+date-released: 2026-11-27
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/gillibert-equal-halves-counterexample"
-keywords: [vertex-transitive graphs, counterexample, graph partition, Cayley graphs]
+keywords: [vertex-transitive graphs, counterexample, graph partition, Cayley graphs, Lean 4]
 references:
   - type: article
     title: "A census of small transitive groups and vertex-transitive graphs"
     authors: [{family-names: Holt, given-names: Derek}, {family-names: Royle, given-names: Gordon}]
     doi: 10.1016/j.jsc.2019.06.006
+  - type: data
+    title: "Census of vertex-transitive graphs (data)"
+    authors: [{family-names: Holt, given-names: Derek}, {family-names: Royle, given-names: Gordon}]
+    doi: 10.5281/zenodo.4010122
