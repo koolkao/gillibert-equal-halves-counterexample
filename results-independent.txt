@@ -1,0 +1,3 @@
+[saCkZ@gj?E?Q?CH@AXGfPHXDGhKQgiX?MJ?Cj`GQ{EMAOcYH?pEMEEEWTGaUI`C n=28 bothconnected=19817724 degseq_candidates=363834 isomorphic_splits=0 []
+[}aKKQacQAGP?rAI?a`GPE@SObh?faTOpDSWSWojCdI@eO{EpH?HqO_ecdAHoq_S n=28 bothconnected=19818396 degseq_candidates=1235502 isomorphic_splits=0 []
+[taDSnCqLwC_E?GDACWG}AJlaCaaEIEO{bRQCxJHPlHAewQXQX?UaW_hq`GiZCaS n=28 bothconnected=19991646 degseq_candidates=315814 isomorphic_splits=0 []

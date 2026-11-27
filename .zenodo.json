@@ -1,0 +1,13 @@
+{
+  "title": "Counterexamples to Gillibert's Equal Halves conjecture for vertex-transitive graphs",
+  "upload_type": "dataset",
+  "creators": [{"name": "Kao, Ming-Chih", "affiliation": "Stanford University"}],
+  "description": "Gillibert (2026) conjectured that every finite connected vertex-transitive graph of even order splits into two connected, isomorphic induced halves, and proved it for Cayley graphs. We give three non-Cayley connected vertex-transitive graphs on 28 vertices (Holt-Royle census indices 462, 2659, 4091) with no such partition. Each was checked by two independent exhaustive searches (C and pure Python with exact VF2 isomorphism) over all 20,058,300 candidate halves; vertex-transitivity was confirmed independently.",
+  "license": "Apache-2.0",
+  "keywords": ["vertex-transitive graphs", "counterexample", "graph partition", "Cayley graphs"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/Gillibert/ConjecturesGillibert/blob/main/equal_halves_conjecture.tex", "relation": "isSupplementTo", "scheme": "url"},
+    {"identifier": "10.5281/zenodo.4010122", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.1016/j.jsc.2019.06.006", "relation": "references", "scheme": "doi"}
+  ]
+}

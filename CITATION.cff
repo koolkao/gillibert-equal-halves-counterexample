@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use these counterexamples, please cite them as below."
+title: "Counterexamples to Gillibert's Equal Halves conjecture for vertex-transitive graphs"
+authors:
+  - family-names: Kao
+    given-names: Ming-Chih
+    affiliation: Stanford University
+type: dataset
+license: Apache-2.0
+repository-code: "https://github.com/koolkao/gillibert-equal-halves-counterexample"
+keywords: [vertex-transitive graphs, counterexample, graph partition, Cayley graphs]
+references:
+  - type: article
+    title: "A census of small transitive groups and vertex-transitive graphs"
+    authors: [{family-names: Holt, given-names: Derek}, {family-names: Royle, given-names: Gordon}]
+    doi: 10.1016/j.jsc.2019.06.006
