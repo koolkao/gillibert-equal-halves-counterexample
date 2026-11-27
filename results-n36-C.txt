@@ -1,0 +1,4 @@
+NOSPLIT 4390 bothconnected=3700648112 degcand=51800938 iso=0
+NOSPLIT 400687 bothconnected=4537352190 degcand=55699196 iso=0
+NOSPLIT 1693952 bothconnected=4537567650 degcand=55699196 iso=0
+NOSPLIT 1961014 bothconnected=4537567650 degcand=53001284 iso=0

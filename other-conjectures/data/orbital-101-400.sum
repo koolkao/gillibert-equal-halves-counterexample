@@ -1,0 +1,4 @@
+graphs=243 fair=241 (edge-transitive 29) undecided=2 noham=0 notvt=0 badpaths=0
+graphs=570 fair=569 (edge-transitive 155) undecided=1 noham=0 notvt=0 badpaths=0
+graphs=570 checked=570 skipped=0 geodesics_from_0=428977 violations=0
+geobig 2e6 on big1 (243 records): graphs=243 checked=243 skipped=0 geodesics_from_0=139967 violations=0

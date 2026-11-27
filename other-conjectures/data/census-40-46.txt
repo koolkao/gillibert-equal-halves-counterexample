@@ -1,0 +1,33 @@
+# Orders 40-46 (streamed). Raw summaries; n=44/46 = partial stream (lines 1..L1, last line truncated) + tail from L0 (overlap L0..L1).
+## n=40
+geo: graphs=13104170 connected(n>=3)=13102946 geodesics_from_0=2734344424 violations=0
+ft:  graphs=13104170 connected=13102946 fair=13102946 (edge-transitive 71) undecided=0 noham=0
+## n=42
+geo: graphs=9462226 connected(n>=3)=9461929 geodesics_from_0=2163156747 violations=0
+ft:  graphs=3154075 connected=3153974 fair=3153974 (edge-transitive 25) undecided=0 noham=0
+ft:  graphs=3154076 connected=3153980 fair=3153980 (edge-transitive 23) undecided=0 noham=0
+ft:  graphs=3154075 connected=3153975 fair=3153974 (edge-transitive 8) undecided=0 noham=1
+ft:  the noham=1 graph (line 7695) is fair with node limit 1e7, see n42-noham-graph*
+## n=44
+partial geo: graphs=23627712 connected(n>=3)=23626894 geodesics_from_0=5334703503 violations=0
+partial ft: bad line 7875904
+partial ft: graphs=7875903 connected=7875650 fair=7875650 (edge-transitive 3) undecided=0 noham=0
+partial ft: graphs=7875904 connected=7875615 fair=7875615 (edge-transitive 5) undecided=0 noham=0
+partial ft: graphs=7875904 connected=7875628 fair=7875628 (edge-transitive 3) undecided=0 noham=0
+L0=23627700 L1=23627711
+tail geo: graphs=15506941 connected(n>=3)=15506941 geodesics_from_0=4459800547 violations=0
+tail ft: graphs=5168980 connected=5168980 fair=5168980 (edge-transitive 3) undecided=0 noham=0
+tail ft: graphs=5168981 connected=5168981 fair=5168981 (edge-transitive 2) undecided=0 noham=0
+tail ft: graphs=5168980 connected=5168980 fair=5168980 (edge-transitive 0) undecided=0 noham=0
+## n=46
+partial geo: graphs=31998778 connected(n>=3)=31998589 geodesics_from_0=8573659364 violations=0
+partial ft: graphs=10666259 connected=10666191 fair=10666191 (edge-transitive 0) undecided=0 noham=0
+partial ft: bad line 10666260
+partial ft: graphs=10666259 connected=10666203 fair=10666203 (edge-transitive 3) undecided=0 noham=0
+partial ft: graphs=10666259 connected=10666194 fair=10666194 (edge-transitive 2) undecided=0 noham=0
+L0=31998770 L1=31998777
+tail geo: graphs=2335031 connected(n>=3)=2335031 geodesics_from_0=772516498 violations=0
+tail ft: graphs=778343 connected=778343 fair=778343 (edge-transitive 0) undecided=0 noham=0
+tail ft: graphs=778344 connected=778344 fair=778344 (edge-transitive 1) undecided=0 noham=0
+tail ft: graphs=778344 connected=778344 fair=778344 (edge-transitive 1) undecided=0 noham=0
+# note: the partial geo counts include the truncated last line (parsed as a garbage graph); that census line is re-checked in the tail. Totals: n=44 graphs 23,627,699+15,506,941 = 39,134,640, connected 39,133,822, all fair, 0 violations; n=46 graphs 31,998,769+2,335,031 = 34,333,800, connected 34,333,611, all fair, 0 violations.

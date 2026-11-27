@@ -1,0 +1,4 @@
+NOSPLIT 4390 subsets=4537567650 bothconnected=3700648112 candidates=504 c}a[TC??G??@?A?H?AQ@_OGSGIOCSOGW?_O`AB@@@_@a?g??Og@@@OO?OSO?`A?H?SG?pOASE?W_gAR?OV??I_?WoGP?F_?g@B@_?WHOH?
+NOSPLIT 400687 subsets=4537567650 bothconnected=4537352190 candidates=0 c}aLSjCqKESfeMgZQRYWOX?LW@PICOsGGbOACw?YJWRhROvYKSlTKK]KIiwQdDuB@yVICJW{ShXKY_Gwk\?SeDfTAEOyy_PaUjBCePfQQK
+NOSPLIT 1693952 subsets=4537567650 bothconnected=4537567650 candidates=0 c~~~~~Hwmho~jNenuN}hEqSjac|XotaimYM[`qYzIxvi\j{Rlf[]K\}blT}Pku}hIp~n@M[etzJYkfyfTwutwFxmuIuqzwwzbq{zEuo|lj
+NOSPLIT 1961014 subsets=4537567650 bothconnected=4537567650 candidates=504 c~~~~~\zm^x}}m|\~Vnj|vV~mntv^|m~}z~ll~vny\z~pnu}|f\|}Zmz}y|n^vU|n~{rpZx~~zNl~~zr~]~tu~^n|^N{~~_}~|~vd|~n~m

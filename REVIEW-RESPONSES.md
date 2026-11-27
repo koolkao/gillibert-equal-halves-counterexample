@@ -1,3 +1,66 @@
+# v1.2 pre-publication review: responses
+
+Two automated referee reviews of the v1.2 draft were run on 27 November 2026, each without seeing the other.
+
+- **Astra 6.2** ran as `codex exec -s read-only` in the draft folder. It re-ran parts of the checks.
+- **Gemini 4 Neon** ran tool-free on an embedded bundle (README, CHANGELOG, `code/ehc.c`, the verifier and builder,
+  `RESULTS.md`, `geopeel2.c`, and data excerpts).
+
+Both used `reviews/v1.2/brief.md`. Reports: `reviews/v1.2/{astra,gemini}.md`.
+
+**Verdicts:** Astra: READY AFTER FIXES. Gemini: READY AFTER FIXES. Neither found a problem with the 320 new Equal Halves
+counterexamples.
+
+- Astra reproduced the joins of every raw result with the census coordinates, both table rebuilds, all property
+  checks, and the 44212 control.
+- Astra also compared method C with a networkx enumeration on all 169 unlabelled graphs of orders 2, 4 and 6.
+- Both judged method C sound, complete and independent of A2, and the non-Cayley argument correct.
+
+**Fixed.**
+
+- **Fair Traversal path bug** (Astra, blocker). After a failed restart, `ftbig` could build an LP column from a
+  partial path.
+  - `ftbig.c` now restores the last Hamiltonian path on failure, and validates every path before use (`badpaths`).
+  - Every `ftbig` result in `other-conjectures/` was recomputed with the fixed program, and all runs report
+    `badpaths=0`.
+  - The shipped `ftbig.c` is the program that was run; it includes the Warnsdorff search the text describes.
+  - The census results (n ≤ 47) come from `ftc.c`, which never uses a failed sample, so they are unaffected.
+- **Orbital coverage** (Astra, blocker). Equal Halves was checked only on the 10,219 even-order orbital graphs with at
+  most 62 vertices, and that is now stated. Records (11,931) and distinct graphs (11,859) are reported separately.
+- **Pending or partial coverage** (both, blocker). README, CHANGELOG and `.zenodo.json` now claim completeness only
+  for orders ≤ 47. The cubic and orbital runs are reported as partial, with counts.
+- **FT results are numerical** (both). Stated as such. Only the 42-vertex graph was certified exactly.
+  `verify_fair.py` now exits non-zero unless certified, and prints the support path lines (6, 9, 16, 24, 27).
+- **Control wording** (Astra). A simplex vertex can be feasible, so the control is now described as "most graphs come
+  out undecided".
+- **Location of the hard graphs** (Astra). The 42-vertex graph is given by its round-robin shard line and by its line
+  23,084 in the concatenated census file. The 45-vertex graph is `alltrans45_k=12.gz`, line 62.
+- **Text corrections.**
+  - SAFE rule: "avoiding x" (both).
+  - GD window: diam + 3 consecutive vertices (both).
+  - FT heuristics labelled as remarks, and the d ≥ 4 clique claim removed (both).
+  - "of even order" in the sanity statement, with base cases 2 to 8 checked by method C (Astra).
+  - Exhaustiveness claims for orders 30 to 38 separated from the double-checked witnesses (Gemini).
+  - Method-B agreement for 397 made precise, and the completed B runs for 7090 and 25095 added (Astra).
+  - Four 36-vertex strings added to the data inventory, with a CC BY 4.0 link (both).
+  - Citation: dataset title and creator order of the Holt–Royle record; cubic census paper and data added (Astra).
+  - "each of the eight 28-vertex graphs" in the non-induced remark (Astra).
+- **Scripts** (both).
+  - `verify_witnesses_n30_n36.py` now requires the expected row count, group order and element-order histogram, and a
+    nonempty reciprocal complement partner for every row, and takes the order explicitly.
+  - `build_witnesses.py` now fails on duplicate, missing or inconsistent records. Inconsistent means: C reports
+    `iso` ≠ 0, A2's graph6 differs from the census, or the A2 subset total is wrong.
+  - Both tables were rebuilt byte for byte, and both verifiers report ALL OK.
+
+**Not changed.**
+
+- **Shipped as run.** `ehc.c` and `ehx2.c` are the exact programs that produced the results. They use `long`
+  counters, so they need a 64-bit `long` (LP64: macOS, Linux), as on our machine.
+- **`g6.h`** does not validate truncated lines. This affected only the stream bookkeeping, which is accounted for in
+  `data/census-40-46.txt`.
+- **Internal labels.** Source headers keep their internal "Lane D" labels, which are not meaningful outside our
+  workflow.
+
 # v1.1 pre-publication review: responses
 
 Two automated referee reviews of the v1.1 diff and the Lean certificate were run separately on 27 November 2026.

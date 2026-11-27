@@ -6,7 +6,7 @@ authors:
     given-names: Ming-Chih
     affiliation: Stanford University
 type: dataset
-version: 1.1.0
+version: 1.2.0
 date-released: 2026-11-27
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/gillibert-equal-halves-counterexample"
@@ -17,6 +17,14 @@ references:
     authors: [{family-names: Holt, given-names: Derek}, {family-names: Royle, given-names: Gordon}]
     doi: 10.1016/j.jsc.2019.06.006
   - type: data
-    title: "Census of vertex-transitive graphs (data)"
-    authors: [{family-names: Holt, given-names: Derek}, {family-names: Royle, given-names: Gordon}]
+    title: "Vertex-transitive Graphs On Fewer Than 48 Vertices"
+    authors: [{family-names: Royle, given-names: Gordon}, {family-names: Holt, given-names: Derek}]
     doi: 10.5281/zenodo.4010122
+  - type: article
+    title: "Cubic vertex-transitive graphs on up to 1280 vertices"
+    authors: [{family-names: Potočnik, given-names: Primož}, {family-names: Spiga, given-names: Pablo}, {family-names: Verret, given-names: Gabriel}]
+    doi: 10.1016/j.jsc.2012.09.002
+  - type: data
+    title: "Cubic vertex-transitive graphs on up to 1280 vertices."
+    authors: [{family-names: Azarija, given-names: Jernej}, {name: "et al."}]
+    doi: 10.5281/zenodo.6576526

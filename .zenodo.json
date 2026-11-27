@@ -1,15 +1,52 @@
 {
   "title": "Counterexamples to Gillibert's Equal Halves conjecture for vertex-transitive graphs",
   "upload_type": "dataset",
-  "version": "1.1.0",
-  "creators": [{"name": "Kao, Ming-Chih", "affiliation": "Stanford University"}],
-  "description": "Gillibert (2026) conjectured that every finite connected vertex-transitive graph of even order splits into two connected, isomorphic induced halves, and proved it for Cayley graphs. We give eight non-Cayley connected vertex-transitive graphs on 28 vertices, forming four complementary pairs, with no such partition. They are graphs 1935, 2659, 4091, 4355, 21479, 21933, 23293 and 24010 of the Holt-Royle census of vertex-transitive graphs on 28 vertices, numbered by our convention: the 1-based line number in the concatenation of the census files alltrans28_k=00.gz, ..., alltrans28_k=27.gz in that order (the census has no global numbering; the repository also gives each graph's file and line). Each was checked by two independent exhaustive searches (C and pure Python with exact VF2 isomorphism) over all 20,058,300 candidate halves; vertex-transitivity, automorphism group orders, the non-Cayley property and the complement pairs were confirmed independently. For census 2659 a Lean 4 (Mathlib) certificate proves the negation of the conjecture as stated in Left to Solve PR #337 (statement file at commit e99f9f1, open as of 27 November 2026), checked by the Lean kernel. Version 1.1 also corrects an index: v1.0 listed one witness as '462', its line number inside alltrans28_k=09.gz, while numbering the others by the concatenated convention; in that convention it is 1935. The graph is unchanged. The conjecture is from the note by Luc Gillibert and GPT 6 Astra (dated 17 November 2026).",
+  "version": "1.2.0",
+  "creators": [
+    {
+      "name": "Kao, Ming-Chih",
+      "affiliation": "Stanford University"
+    }
+  ],
+  "description": "Gillibert (2026) conjectured that every finite connected vertex-transitive graph of even order splits into two connected, isomorphic induced halves, and proved it for Cayley graphs. We give eight non-Cayley connected vertex-transitive graphs on 28 vertices, forming four complementary pairs, with no such partition. They are graphs 1935, 2659, 4091, 4355, 21479, 21933, 23293 and 24010 of the Holt-Royle census of vertex-transitive graphs on 28 vertices, numbered by our convention: the 1-based line number in the concatenation of the census files alltrans28_k=00.gz, ..., alltrans28_k=27.gz in that order (the census has no global numbering; the repository also gives each graph's file and line). Each was checked by two independent exhaustive searches (C and pure Python with exact VF2 isomorphism) over all 20,058,300 candidate halves; vertex-transitivity, automorphism group orders, the non-Cayley property and the complement pairs were confirmed independently. For census 2659 a Lean 4 (Mathlib) certificate proves the negation of the conjecture as stated in Left to Solve PR #337 (statement file at commit e99f9f1), checked by the Lean kernel; the statement was merged unchanged and the certificate was merged as Left to Solve PR #5576. Version 1.1 also corrects an index: v1.0 listed one witness as '462', its line number inside alltrans28_k=09.gz, while numbering the others by the concatenated convention; in that convention it is 1935. The graph is unchanged. The conjecture is from the note by Luc Gillibert and GPT 6 Astra (dated 17 November 2026). Version 1.2 adds 320 non-Cayley counterexamples from the Holt-Royle census: 316 on 30 vertices (automorphism groups of order 60 with the element orders of A5) and 4 on 36 vertices (order 504, element orders of PSL(2,8)). Each was confirmed by two independent exhaustive programs (C with nauty, and plain C with its own isomorphism test) that agree on the number of splits with both halves connected. Version 1.2 also reports computational checks of Gillibert's Geodesic Deletion and Fair Traversal conjectures. They found no counterexample among all connected vertex-transitive graphs on at most 47 vertices, or in partial runs on cubic vertex-transitive graphs (up to 1280 vertices) and on orbital graphs of almost simple groups (48 to 400 vertices). The Fair Traversal checks are numerical LP feasibility checks. Code and text: Apache-2.0. The reproduced census graph6 strings remain under CC BY 4.0 (Holt-Royle census, doi:10.5281/zenodo.4010122).",
   "license": "Apache-2.0",
-  "keywords": ["vertex-transitive graphs", "counterexample", "graph partition", "Cayley graphs", "Lean 4"],
+  "keywords": [
+    "vertex-transitive graphs",
+    "counterexample",
+    "graph partition",
+    "Cayley graphs",
+    "Lean 4"
+  ],
   "related_identifiers": [
-    {"identifier": "https://github.com/Gillibert/ConjecturesGillibert/blob/main/equal_halves_conjecture.tex", "relation": "isSupplementTo", "scheme": "url"},
-    {"identifier": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/337", "relation": "references", "scheme": "url"},
-    {"identifier": "10.5281/zenodo.4010122", "relation": "references", "scheme": "doi"},
-    {"identifier": "10.1016/j.jsc.2019.06.006", "relation": "references", "scheme": "doi"}
+    {
+      "identifier": "https://github.com/Gillibert/ConjecturesGillibert/blob/main/equal_halves_conjecture.tex",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/337",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.4010122",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jsc.2019.06.006",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/5576",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.6576526",
+      "relation": "references",
+      "scheme": "doi"
+    }
   ]
 }

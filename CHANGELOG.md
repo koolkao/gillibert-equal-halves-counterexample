@@ -1,5 +1,34 @@
 # Changelog
 
+## v1.2.0 (27 November 2026)
+
+- **320 new counterexamples:** 316 on 30 vertices (`witnesses30.tsv`) and 4 on 36 vertices (`witnesses36.tsv`).
+  They are graphs of the Holt–Royle census, numbered by the same concatenated-index convention. Each was checked by
+  two independently implemented exhaustive programs:
+  - method A2 (`code/ehx2.c`, C + nauty);
+  - the new method C (`code/ehc.c`, plain C, own isomorphism test).
+
+  The two agree exactly on the number of splits with both halves connected. Census 397 was also checked by method B
+  (`code/eh_indep.py`). All the graphs are non-Cayley (no fixed-point-free involutive automorphism). On 30 vertices
+  |Aut| = 60, with the element orders of A5. On 36 vertices |Aut| = 504, with those of PSL(2,8)
+  (`verify_witnesses_n30_n36.py`).
+- **`code/build_witnesses.py`** rebuilds `witnesses30.tsv` and `witnesses36.tsv` from the census and the raw outputs (`results-n30-*.txt`, `results-n36-*.txt`), and exits non-zero on any disagreement.
+- **Search pipeline sources** added: `code/eh.c` (fixed-point-free involution search), `code/ehs.c` and `code/ehsa.c`
+  (heuristic split finders).
+- **Left to Solve status.** Statement PR #337 was merged with the file unchanged (same sha256). The Lean certificate
+  `lean/GillibertDisproof.lean` was merged, byte for byte, as `proofs/gillibert-equal-halves.lean` in PR #5576.
+- **`other-conjectures/`.** Checks of Gillibert's Geodesic Deletion and Fair Traversal conjectures. No counterexample
+  was found in:
+  - every connected vertex-transitive graph on at most 47 vertices (complete; the Fair Traversal checks are numerical
+    LP feasibility, with one exact certificate);
+  - partial runs on cubic vertex-transitive graphs to 1280 vertices and on orbital graphs of almost simple groups on
+    48 to 400 vertices.
+
+  Coverage, methods and validation are in `other-conjectures/RESULTS.md`.
+- **Review.** Two referee reviews of this release (Astra 6.2, Gemini 4 Neon) are in `reviews/v1.2/`, with responses
+  in `REVIEW-RESPONSES.md`.
+- Citation metadata: version 1.2.0.
+
 ## v1.1.0 (27 November 2026)
 
 - **Index correction.** v1.0 mixed two numberings of the Holt–Royle census files. It listed one witness as "462",

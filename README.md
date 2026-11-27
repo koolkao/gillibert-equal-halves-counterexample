@@ -1,5 +1,18 @@
 # Counterexamples to Gillibert's Equal Halves conjecture
 
+> **New in v1.2.**
+> - **320 more counterexamples: 316 on 30 vertices and 4 on 36 vertices.** Each was confirmed by two independently implemented
+>   exhaustive programs; see [The 30-vertex witnesses](#the-30-vertex-witnesses) and
+>   [The 36-vertex witnesses](#the-36-vertex-witnesses).
+> - **Left to Solve.** The statement (PR #337) was merged unchanged, with the same sha256. Our Lean disproof was
+>   merged as PR [#5576](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/5576) on 27 November 2026.
+> - **Gillibert's other two conjectures**, Geodesic Deletion and Fair Traversal. We checked every connected
+>   vertex-transitive graph on at most 47 vertices and found no counterexample. Partial checks of cubic
+>   vertex-transitive graphs (to 1280 vertices) and of orbital graphs (48 to 400 vertices) found none either. Coverage
+>   and the numerical nature of the Fair Traversal checks are stated in [other-conjectures/](other-conjectures/RESULTS.md).
+>
+> See [CHANGELOG.md](CHANGELOG.md).
+
 > **Index correction in v1.1.** v1.0 mixed two ways of numbering graphs in the Holt–Royle census files. For census
 > 2659 and 4091 it gave the position in the concatenation of all the files. For the first witness it gave **462**,
 > which is that graph's line number inside the file `alltrans28_k=09.gz`. In the concatenated numbering used for the
@@ -18,7 +31,10 @@ formal statement, by Gillibert, is in Left to Solve PR
 
 **Result.** The conjecture is false. We give eight connected vertex-transitive graphs on 28 vertices that admit no
 such partition. None of them is a Cayley graph, and they form four complementary pairs. For one of them (census 2659)
-the Lean 4 kernel also checks that no partition exists, against the statement of PR #337.
+the Lean 4 kernel also checks that no partition exists, against the statement of PR #337. v1.2 adds 316 such graphs
+on 30 vertices and 4 on 36 vertices. None of them is a Cayley graph either. The 30-vertex graphs have automorphism
+groups of order 60 with the element orders of A5, and the 36-vertex graphs groups of order 504 with the element
+orders of PSL(2,8) (checked by `verify_witnesses_n30_n36.py`).
 
 ## The witnesses
 
@@ -102,9 +118,88 @@ graph. Two programs that share no code checked every candidate, for each of the 
 - **Reviews.** Automated referee reviews (Astra 6.2 and Gemini 4 Neon) of v1.0 are in `reviews/`. Reviews of the v1.1
   changes and the Lean certificate are in `reviews/v1.1/`, answered in `REVIEW-RESPONSES.md`. These are not human
   peer review.
-- **Non-induced reading.** If "halves" were not required to be induced, every graph here would split: each has a
-  Hamiltonian path, and its two 14-vertex halves are isomorphic paths. The source and PR #337 both use induced
+- **Non-induced reading.** If "halves" were not required to be induced, each of the eight 28-vertex graphs would
+  split: each has a Hamiltonian path, and its two 14-vertex halves are isomorphic paths. The source and PR #337 both use induced
   subgraphs.
+
+## The 30-vertex witnesses
+
+**Where they are.** The Holt–Royle census on 30 vertices (`alltrans30.tar`) has 30 files, `alltrans30_k=00.gz`, …,
+`alltrans30_k=29.gz`, with 46,308 graphs in all. As for 28 vertices, the census index is our convention: the 1-based
+line number in the concatenation of the files k=00, …, k=29, in that order.
+
+[`witnesses30.tsv`](witnesses30.tsv) gives, for each of the 316 graphs:
+
+- the census index, file and line, degree, edges, |Aut|, and the complement (all 316 form 158 complementary pairs);
+- the counts from both exhaustive programs;
+- the graph6 string.
+
+**How the candidates were found.** We searched all 46,236 connected graphs in the census.
+
+1. A graph with a fixed-point-free involutive automorphism splits by Gillibert's lemma. We found such an involution
+   for all but 806 graphs (`code/eh.c`).
+2. For the 806 others, two heuristic split finders (`code/ehs.c`, `code/ehsa.c`) found a valid split for 489.
+3. The remaining 317 graphs all have an automorphism group of order 60. Both exhaustive programs below ran on all
+   317. For 316 of them neither program found a split, and the two programs agree exactly on the number of splits
+   with both halves connected. The other graph, census 44212, does split (positive control): A2 stopped at its first
+   isomorphic split, and C found 60 isomorphic splits out of 984,796 candidates.
+
+**The two exhaustive programs.** By the symmetry between A and B, both assume 0 ∈ A. That leaves C(29,14) = 77,558,760
+sets A per graph.
+
+- **Method A2 (`code/ehx2.c`, C + nauty).** For each candidate with both halves connected, compare the sorted triples
+  (induced degree, 2 × triangles, sum of neighbour degrees). Test any survivor by nauty canonical forms.
+- **Method C (`code/ehc.c`, plain C, new in v1.2).** It is written from scratch, independently of A2: its own
+  graph6 parser, a recursive subset enumeration, connectivity by flooding, and a filter on equal induced-degree
+  histograms (method B's filter). Every candidate that passes gets an exact backtracking isomorphism test.
+- **Method C reproduces earlier counts.** On census 2659 (28 vertices) it gives 19,818,396 / 1,235,502, the v1.1
+  counts of methods A and B, in 4 seconds.
+- **Method B too.** Census 397, 7090 and 25095 were also run through method B (`code/eh_indep.py`, Python +
+  networkx VF2). For 397 all three programs report 52,720,012 splits with both halves connected and no isomorphic
+  split. B and C both report 1,456,810 splits with equal degree sequences; A2's stronger filter leaves none. For 7090
+  and 25095, B and C agree (77,466,900 / 920,978 and 77,558,730 / 588,814), and so does A2's both-connected count.
+
+Raw outputs: `results-n30-A2.txt`, `results-n30-C.txt`, `results-n30-B.txt` (all 317 graphs; B for census 397).
+`code/build_witnesses.py` rebuilds both tables from them and the census files, and exits non-zero on any disagreement:
+
+    python3 code/build_witnesses.py <dir of alltrans30_k=*.gz> results-n30-A2.txt results-n30-C.txt results-n30-B.txt 30 > witnesses30.tsv
+    python3 code/build_witnesses.py <dir of alltrans36_k=*.gz> results-n36-A2.txt results-n36-C.txt /dev/null 36 > witnesses36.tsv
+    python3 verify_witnesses_n30_n36.py witnesses30.tsv 30; python3 verify_witnesses_n30_n36.py witnesses36.tsv 36
+
+The C programs need a 64-bit `long` (LP64, as on macOS and Linux).
+
+**Properties** (`verify_witnesses_n30_n36.py`, networkx only). For every listed graph it checks:
+
+- order 30, regularity, connectivity and vertex-transitivity;
+- |Aut| = 60, from the full automorphism group enumerated by VF2;
+- the element orders of A5 (1 + 15 + 20 + 24);
+- no fixed-point-free involutive automorphism, so these graphs are not Cayley graphs (same argument as for 28 vertices;
+  also, A5 has no subgroup of order 30).
+- the complement pairing: the 316 graphs form 158 complementary pairs, with degrees d and 29 − d for d = 6, …, 14.
+
+## The 36-vertex witnesses
+
+The census on 36 vertices has 1,963,202 graphs. Of the connected ones, all but four were split explicitly, either by
+a fixed-point-free involution or by the heuristic finders. The four exceptions are census 4390, 400687, 1693952 and
+1961014. They have degrees 7, 14, 21 and 28, form two complementary pairs, and each has |Aut| = 504, with the element
+orders of PSL(2,8). Each has C(35,17) = 4,537,567,650 candidate sets A with 0 ∈ A.
+
+Both exhaustive programs ran on all four. Neither found a split, and they agree exactly on the number of splits
+with both halves connected:
+
+| Census index | File, line | Degree | Complement of | Both halves connected (A2 = C) | A2: invariant candidates | C: equal degree histograms |
+|---|---|---|---|---|---|---|
+| 4390 | `k=07`, line 2771 | 7 | 1961014 | 3,700,648,112 | 504 | 51,800,938 |
+| 400687 | `k=14`, line 134649 | 14 | 1693952 | 4,537,352,190 | 0 | 55,699,196 |
+| 1693952 | `k=21`, line 133684 | 21 | 400687 | 4,537,567,650 (all) | 0 | 55,699,196 |
+| 1961014 | `k=28`, line 2209 | 28 | 4390 | 4,537,567,650 (all) | 504 | 53,001,284 |
+
+None of them is a Cayley graph. A Cayley graph of even order always has a fixed-point-free involutive automorphism
+(see `verify_witnesses.py`), and these graphs have none. Their automorphism groups have the element orders of
+PSL(2,8), which has no subgroup of order 36 to act regularly; we did not machine-check the isomorphism type. Raw outputs: `results-n36-A2.txt`, `results-n36-C.txt`.
+
+[`witnesses36.tsv`](witnesses36.tsv) lists the confirmed graphs in the same format as `witnesses30.tsv`.
+`verify_witnesses_n30_n36.py witnesses36.tsv 36` checks the same properties as for 30 vertices.
 
 ## Lean certificate (census 2659)
 
@@ -118,8 +213,9 @@ sha256 `9aed9a7df8bb9b61eeeed7e8a06a2f5d923abda0c84212822b3d08c5fb20cfd4`.
 
 - **The statement is fetched, not copied.** That file is Gillibert's and is not redistributed here.
   `lean/fetch_statement.sh` downloads it from GitHub at that commit and checks the hash.
-- **PR status.** As of 27 November 2026, PR #337 is open and not merged. If the merged statement changes, the
-  certificate must be checked again.
+- **PR status.** PR #337 was merged into Left to Solve with the statement unchanged: on upstream `main`,
+  `statements/gillibert-equal-halves.lean` has the same sha256. The certificate was accepted and merged as PR
+  [#5576](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/5576) (27 November 2026).
 - **Check file.** `lean/Check.lean` restates the negation from the source text, with vertex-transitivity written out,
   and prints the axioms:
 
@@ -160,25 +256,38 @@ of memory on our machine. Our runs reused an already compiled Mathlib at the sam
     lake env lean Check.lean
 
 We also ran the Left to Solve checker (`tools/check.sh` of open-math-agents) locally on Lean v4.33.1 / Mathlib
-0df444a, on upstream main with PR #337's statement in place. It accepts the same file. This was not the hosted CI,
-and the file was not submitted, because the statement PR is still open.
+0df444a, on upstream main with PR #337's statement in place. It accepts the same file. The identical file (same
+sha256, `539a00eb…a5014`) was then submitted and merged as `proofs/gillibert-equal-halves.lean` in Left to Solve PR
+[#5576](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/5576).
 
 ## Status and novelty
 
 Before v1.0 (27 November 2026) we found no counterexample to the conjecture, either in the source repository (which
-had no issues) or in the discussion of PR #337. v1.0 gave three of the eight graphs.
+had no issues) or in the discussion of PR #337. v1.0 gave three of the eight graphs. v1.2 adds the 30- and 36-vertex graphs.
+
+- **10 to 26 vertices.** Every connected vertex-transitive graph of even order splits (see the sanity check above).
+- **2 to 8 vertices.** Method C checked K2 and the 17 connected VT graphs on 4, 6 and 8 vertices: all
+  split.
+- **32, 34 and 38 vertices.** Every connected graph either has a fixed-point-free involution, so it is covered by
+  Gillibert's lemma, or got an explicit split from the heuristic finders. These splits were not re-verified
+  independently.
+
+So, as far as our pipeline shows, the even orders up to 38 that have counterexamples are exactly 28, 30 and 36.
 
 ## Data and credit
 
 - **Census.** D. Holt and G. Royle, *A census of small transitive groups and vertex-transitive graphs*, J. Symbolic
-  Comput. 101 (2020) 51–60, doi:10.1016/j.jsc.2019.06.006. Data: doi:10.5281/zenodo.4010122 (CC BY 4.0). Only the
-  eight graph6 strings and their positions are reproduced here, and the eleven graph6 strings in
-  `code/sanity-splits.txt`.
+  Comput. 101 (2020) 51–60, doi:10.1016/j.jsc.2019.06.006. Data: doi:10.5281/zenodo.4010122 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Only the
+  eight 28-vertex, 316 30-vertex and four 36-vertex witness graph6 strings and their positions are reproduced here, with the eleven
+  graph6 strings in `code/sanity-splits.txt` and one 42-vertex graph6 string in `other-conjectures/data/`.
+- **Cubic census** (used only in `other-conjectures/`). P. Potočnik, P. Spiga and G. Verret, *Cubic vertex-transitive
+  graphs on up to 1280 vertices*, J. Symbolic Comput. 50 (2013) 465–477, doi:10.1016/j.jsc.2012.09.002. Data:
+  doi:10.5281/zenodo.6576526 (Azarija et al., CC BY 4.0). No census data is reproduced.
 - **Conjecture:** Luc Gillibert and GPT 6 Astra (the note's byline). **Formal statement:** Luc Gillibert (Left to
   Solve PR #337).
 - **Author:** Ming-Chih Kao (Stanford University). The computations and the Lean certificate were developed with Claude
-  (Anthropic) and reviewed by Astra 6.2 and Gemini 4 Neon. The author reviewed the work and takes responsibility for
-  it.
+  (Anthropic). v1.0 and v1.1 were reviewed by Astra 6.2 and Gemini 4 Neon; the v1.2 additions were reviewed by Astra 6.2 and Gemini 4 Neon before release (`reviews/v1.2/`). The author reviewed the work
+  and takes responsibility for it.
 
 License: Apache-2.0, for the code and text in this repository. The census data and the PR #337 statement are not
 covered by it: the census strings remain under CC BY 4.0, and the statement is downloaded from its source.
