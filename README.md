@@ -47,7 +47,7 @@ By vertex-transitivity we may assume vertex 0 ∈ A, after swapping A and B if n
 ## Status and novelty
 
 The conjecture was posted on 17 November 2026. As of 27 November 2026 we found no prior counterexample: none in the
-source repository (no issues) and none in PR #337's discussion. Four more 28-vertex candidates (census indices
+source repository (no issues) and none in PR #337's discussion. Five more 28-vertex candidates (census indices
 4355, 21479, 21933, 23293, 24010) await the second, independent check and may be added in a later version.
 
 ## Data and credit
