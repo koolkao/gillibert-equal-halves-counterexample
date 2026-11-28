@@ -285,7 +285,7 @@ So, as far as our pipeline shows, the even orders up to 38 that have counterexam
   doi:10.5281/zenodo.6576526 (Azarija et al., CC BY 4.0). No census data is reproduced.
 - **Conjecture:** Luc Gillibert and GPT 6 Astra (the note's byline). **Formal statement:** Luc Gillibert (Left to
   Solve PR #337).
-- **Author:** Ming-Chih Kao (Stanford University). The computations and the Lean certificate were developed with Claude
+- **Author:** Ming-Chih Kao. The computations and the Lean certificate were developed with Claude
   (Anthropic). v1.0 and v1.1 were reviewed by Astra 6.2 and Gemini 4 Neon; the v1.2 additions were reviewed by Astra 6.2 and Gemini 4 Neon before release (`reviews/v1.2/`). The author reviewed the work
   and takes responsibility for it.
 
